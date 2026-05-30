@@ -4,6 +4,13 @@ CodeBoard is an async collaborative code review platform for developer teams. Au
 
 ![CodeBoard dashboard](docs/images/codeboard-dashboard.png)
 
+## Live Deployment
+
+- Frontend: https://codeboard-kavay.netlify.app
+- Backend health check: https://backend-production-725e.up.railway.app/health
+- GitHub repository: https://github.com/Kavaykhurana/codeboard
+- Database: Supabase Postgres project `hezfnwiokndhnkqfnkfw`
+
 ## What It Does
 
 - JWT + bcrypt authentication with a Node.js and Express REST API.
@@ -127,6 +134,13 @@ The production schema lives in [database/schema.sql](database/schema.sql). It cr
 
 Run the schema in Supabase SQL Editor or through the Supabase CLI/MCP before deploying the API.
 
+Security posture:
+
+- Express is the only writer for application tables.
+- RLS is enabled on every public table.
+- `anon` and `authenticated` table privileges are revoked except `SELECT` on `notifications`, which is needed for Supabase Realtime Postgres Changes.
+- Backend-only tables intentionally have no public RLS policies.
+
 ## Local Setup
 
 ### 1. Install dependencies
@@ -146,7 +160,8 @@ cp backend/.env.example backend/.env
 Set:
 
 ```env
-DATABASE_URL=postgresql://postgres:[password]@db.[project-ref].supabase.co:5432/postgres
+# Use the Supabase Supavisor session pooler on IPv4-only hosts like Railway.
+DATABASE_URL=postgresql://postgres.[project-ref]:[password]@[pooler-host]:5432/postgres
 JWT_SECRET=replace_with_a_random_secret_at_least_32_chars
 PORT=4000
 FRONTEND_URL=http://localhost:5173
@@ -216,7 +231,7 @@ Deploy the `backend/` folder as a Node service.
 Required Railway variables:
 
 ```env
-DATABASE_URL=postgresql://postgres:[password]@db.[project-ref].supabase.co:5432/postgres
+DATABASE_URL=postgresql://postgres.[project-ref]:[password]@[pooler-host]:5432/postgres
 JWT_SECRET=replace_with_a_random_secret_at_least_32_chars
 FRONTEND_URL=https://your-netlify-site.netlify.app
 PORT=4000
@@ -258,9 +273,10 @@ npm run build --prefix frontend
 npm audit --prefix frontend
 npm audit --prefix backend
 node --check backend/src/index.js
+curl https://backend-production-725e.up.railway.app/health
 ```
 
-Rendered QA used the local Vite app with representative API data and captured the screenshots in `docs/images`.
+Rendered QA used the local Vite app with representative API data and captured the screenshots in `docs/images`. Production QA also verified the Railway health endpoint, Netlify routing, CORS from the Netlify origin, and a deployed frontend login flow against the live backend.
 
 ## Notes
 
@@ -268,4 +284,3 @@ Rendered QA used the local Vite app with representative API data and captured th
 - The frontend Supabase client is used only for Realtime notifications.
 - Do not expose Supabase service-role keys in the frontend.
 - `JWT_SECRET` must be different from the Supabase anon or publishable key.
-

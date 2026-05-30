@@ -32,7 +32,10 @@ CREATE INDEX IF NOT EXISTS idx_snippets_author ON snippets(author_id);
 CREATE INDEX IF NOT EXISTS idx_snippets_status ON snippets(status);
 
 CREATE OR REPLACE FUNCTION set_updated_at()
-RETURNS TRIGGER LANGUAGE plpgsql AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = public
+AS $$
 BEGIN
   NEW.updated_at = now();
   RETURN NEW;
@@ -120,3 +123,29 @@ EXCEPTION
   WHEN undefined_object THEN NULL;
 END $$;
 
+-- Supabase exposes the public schema through the Data API by default.
+-- The Express API uses the Postgres connection string directly, so public
+-- table access is not needed for application data. Keep notifications
+-- SELECT-only for the frontend Realtime Postgres Changes subscription.
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE snippets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE review_assignments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE inline_comments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE review_verdicts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE notifications ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON TABLE users FROM anon, authenticated;
+REVOKE ALL ON TABLE snippets FROM anon, authenticated;
+REVOKE ALL ON TABLE review_assignments FROM anon, authenticated;
+REVOKE ALL ON TABLE inline_comments FROM anon, authenticated;
+REVOKE ALL ON TABLE review_verdicts FROM anon, authenticated;
+REVOKE ALL ON TABLE notifications FROM anon, authenticated;
+
+GRANT SELECT ON TABLE notifications TO anon, authenticated;
+
+DROP POLICY IF EXISTS "Notifications are readable for realtime" ON notifications;
+CREATE POLICY "Notifications are readable for realtime"
+  ON notifications
+  FOR SELECT
+  TO anon, authenticated
+  USING (true);

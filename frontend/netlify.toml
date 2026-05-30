@@ -2,8 +2,12 @@
   command = "npm run build"
   publish = "dist"
 
+[context.production.environment]
+  VITE_API_URL = "https://backend-production-725e.up.railway.app"
+  VITE_SUPABASE_URL = "https://hezfnwiokndhnkqfnkfw.supabase.co"
+  VITE_SUPABASE_ANON_KEY = "sb_publishable_Fdr-Znkpm0L_cuE24BDYeA_yxQZs5ta"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
-
