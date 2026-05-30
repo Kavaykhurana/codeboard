@@ -1,0 +1,31 @@
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0b0f14;
+  box-shadow: var(--shadow-soft);
+}
+
+:global(.commented-line-glyph) {
+  position: relative;
+}
+
+:global(.commented-line-glyph::before) {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 7px auto 0;
+  border-radius: 999px;
+  background: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(219, 109, 40, 0.16);
+}
+
+:global(.commented-line-highlight) {
+  background: rgba(219, 109, 40, 0.08);
+}
+
+:global(.selected-line-highlight) {
+  background: rgba(88, 166, 255, 0.12);
+}
+

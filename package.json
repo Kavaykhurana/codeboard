@@ -1,0 +1,16 @@
+{
+  "name": "codeboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Async collaborative code review platform with React, Express, Supabase Realtime, Railway, and Netlify.",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev": "npm run dev --prefix backend",
+    "build": "npm run build --prefix frontend",
+    "start": "npm start --prefix backend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+

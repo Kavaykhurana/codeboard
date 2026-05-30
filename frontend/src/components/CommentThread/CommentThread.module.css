@@ -1,0 +1,100 @@
+.thread {
+  display: grid;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.header span {
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.timeline {
+  display: grid;
+  gap: 10px;
+}
+
+.comment {
+  display: grid;
+  gap: 8px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-tertiary);
+}
+
+.reply {
+  margin-left: 22px;
+  background: rgba(48, 54, 61, 0.62);
+}
+
+.commentMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.commentMeta strong {
+  color: var(--text-primary);
+}
+
+.comment p {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.resolved {
+  justify-self: start;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--accent-green);
+  background: rgba(63, 185, 80, 0.13);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.empty {
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  background: rgba(22, 27, 34, 0.58);
+}
+
+.composer {
+  display: grid;
+  gap: 10px;
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+}
+
+.composerActions,
+.replyActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.replyActions {
+  align-items: stretch;
+  flex-direction: column;
+}
+

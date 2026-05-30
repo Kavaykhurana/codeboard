@@ -1,0 +1,122 @@
+.root {
+  position: relative;
+}
+
+.bellButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  cursor: pointer;
+}
+
+.bellButton:hover {
+  border-color: rgba(88, 166, 255, 0.42);
+  color: var(--text-primary);
+}
+
+.icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border: 2px solid var(--bg-primary);
+  border-radius: 999px;
+  color: white;
+  background: var(--accent-red);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 15px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  z-index: 30;
+  width: min(380px, calc(100vw - 32px));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-strong);
+}
+
+.dropdownHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dropdownHeader button {
+  border: 0;
+  color: var(--accent-blue);
+  background: transparent;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.dropdownHeader button:disabled {
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.list {
+  max-height: 380px;
+  overflow: auto;
+}
+
+.item {
+  display: grid;
+  width: 100%;
+  gap: 5px;
+  padding: 13px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--bg-tertiary);
+}
+
+.unread {
+  box-shadow: inset 3px 0 0 var(--accent-blue);
+}
+
+.snippet,
+.time,
+.empty {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.empty {
+  padding: 18px 14px;
+}
+
