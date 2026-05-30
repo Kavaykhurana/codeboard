@@ -68,7 +68,7 @@ export default function CodePanel({ code, language, comments, onLineClick, selec
         height={editable ? '420px' : '70vh'}
         language={language}
         value={code}
-        theme="vs-dark"
+        theme="vs"
         onChange={onChange}
         onMount={handleMount}
         options={{
@@ -89,4 +89,3 @@ export default function CodePanel({ code, language, comments, onLineClick, selec
     </div>
   );
 }
-

@@ -30,13 +30,13 @@
   gap: 8px;
   padding: 13px;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg-tertiary);
+  border-radius: 6px;
+  background: var(--bg-secondary);
 }
 
 .reply {
   margin-left: 22px;
-  background: rgba(48, 54, 61, 0.62);
+  background: var(--bg-tertiary);
 }
 
 .commentMeta {
@@ -62,17 +62,17 @@
   padding: 3px 8px;
   border-radius: 999px;
   color: var(--accent-green);
-  background: rgba(63, 185, 80, 0.13);
+  background: #eef8f2;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .empty {
   padding: 16px;
   border: 1px dashed var(--border);
-  border-radius: 8px;
+  border-radius: 6px;
   color: var(--text-secondary);
-  background: rgba(22, 27, 34, 0.58);
+  background: var(--bg-tertiary);
 }
 
 .composer {
@@ -97,4 +97,3 @@
   align-items: stretch;
   flex-direction: column;
 }
-

@@ -1,8 +1,6 @@
 .shell {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top left, rgba(88, 166, 255, 0.08), transparent 34rem),
-    var(--bg-primary);
+  background: var(--bg-primary);
 }
 
 .header {
@@ -16,8 +14,7 @@
   min-height: 66px;
   padding: 0 max(20px, calc((100vw - 1200px) / 2));
   border-bottom: 1px solid var(--border);
-  background: rgba(13, 17, 23, 0.92);
-  backdrop-filter: blur(14px);
+  background: var(--bg-secondary);
 }
 
 .brand {
@@ -25,7 +22,7 @@
   align-items: center;
   gap: 10px;
   color: var(--text-primary);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.05rem;
 }
 
@@ -34,10 +31,10 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(88, 166, 255, 0.38);
-  border-radius: 8px;
-  color: #07101d;
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
   font-family: var(--font-code);
   font-size: 0.8rem;
 }
@@ -80,4 +77,3 @@
     padding-top: 22px;
   }
 }
-
